@@ -1,4 +1,4 @@
-/** Identixia Face LX 1.3.0 — React Native API (`IdentixiaFaceSdk` native module). */
+/** Identixia Face SDK 1.3.0 — React Native API (`IdentixiaFaceSdk` native module). */
 export declare const IdentixiaFaceSdk: {
     initialize: (licenseKey?: string, threadCount?: number) => Promise<unknown>;
     close: () => Promise<unknown>;

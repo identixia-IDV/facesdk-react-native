@@ -1,13 +1,11 @@
 require "json"
-
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
-
 Pod::Spec.new do |s|
   s.name         = "identixia-facesdk"
   s.version      = package["version"]
-  s.summary      = "Identixia Face LX React Native bindings (bindings only)"
+  s.summary      = "Identixia Face SDK React Native bindings (bindings only)"
   s.homepage     = "https://github.com/identixia-IDV/facesdk-react-native"
-  s.license      = { :type => "MIT", :file => "LICENSE" }
+  s.license      = { :type => "Proprietary" }
   s.authors      = { "Identixia" => "contact@identixia.com" }
   s.platforms    = { :ios => "15.0" }
   s.source       = { :git => "https://github.com/identixia-IDV/facesdk-react-native.git", :tag => "v#{s.version}" }

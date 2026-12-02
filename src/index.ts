@@ -25,7 +25,7 @@ async function invoke<T = unknown>(
   return (await NativeIdentixiaFaceSdk.call(method, params ?? {})) as T;
 }
 
-/** Identixia Face LX 1.3.0 — React Native API (`IdentixiaFaceSdk` native module). */
+/** Identixia Face SDK 1.3.0 — React Native API (`IdentixiaFaceSdk` native module). */
 export const IdentixiaFaceSdk = {
   initialize: (licenseKey = '', threadCount = 0) =>
     invoke('initialize', { licenseKey, threadCount }),
