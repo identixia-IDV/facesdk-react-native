@@ -6,23 +6,10 @@ build/
 android/build/
 android/.gradle/
 ios/build/
-# Keep published Face LX iOS natives in the tag
-!ios/Frameworks/
-!ios/Vendor/
-
-node_modules/
-dist/
-!facesdk-flutter/lib/
-.dart_tool/
-build/
-.gradle/
-local.properties
-**/local.properties
-*.iml
-.idea/
-Pods/
-DerivedData/
 ios/Frameworks/
 ios/Vendor/
+ios/Scripts/fetch_facesdk_ios.sh
+Pods/
+DerivedData/
 **/node_modules/
 *.xcframework/

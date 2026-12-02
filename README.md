@@ -22,7 +22,18 @@ Set `gpr.user` / `gpr.key` for GitHub Packages (`facesdk-android`).
 
 ### iOS
 
-Add SPM package `https://github.com/identixia-IDV/facesdk-ios.git` **1.3.0** (product **IdentixiaFaceEngine**) to the host app, then `pod install`.
+This pod is **bindings only** — it does not ship XCFrameworks or engine Swift sources.
+
+1. `pod install` (autolinking pulls `identixia-facesdk`).
+2. Link **`facesdk-ios` @ 1.3.0** → product **`IdentixiaFaceEngine`** on the app target:
+
+   ```bash
+   ruby node_modules/@identixia/facesdk/ios/Scripts/add_facesdk_ios_spm.rb ios
+   ```
+
+   Or add the SPM package manually in Xcode (**File → Add Package Dependencies**).
+
+Optional: resolve the binder itself via root `Package.swift` when your iOS host uses SPM instead of CocoaPods for native modules.
 
 ## Usage
 

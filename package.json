@@ -12,6 +12,7 @@
     "android",
     "ios",
     "identixia-facesdk.podspec",
+    "Package.swift",
     "!**/__tests__",
     "!android/build"
   ],
