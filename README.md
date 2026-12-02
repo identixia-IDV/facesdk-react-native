@@ -1,33 +1,30 @@
 # @identixia/facesdk (React Native)
 
-React Native bindings for **Identixia Face LX 1.3.0-beta.2**.
+React Native **bindings only** for **Identixia Face LX 1.3.0-beta.3**.
 
-- **Native module:** `IdentixiaFaceSdk` (`call(method, params)` → same methods as Flutter)
-- **Version:** 1.3.0-beta.2
+| Layer | Package |
+| --- | --- |
+| Android | Maven `com.identixia:facesdk-bom:1.3.0` + `facesdk-engine` |
+| iOS | SPM `https://github.com/identixia-IDV/facesdk-ios.git` `@ 1.3.0` → `IdentixiaFaceEngine` |
+| This binder | `@identixia/facesdk` **1.3.0-beta.3** |
+
+Do **not** vendor XCFrameworks or engine sources into this repo. Native upgrades ship via `facesdk-android` / `facesdk-ios`.
 
 ## Install
 
-```bash
-yarn add @identixia/facesdk
-# or
-npm install @identixia/facesdk
-```
-
-From git:
-
 ```json
-"@identixia/facesdk": "github:identixia-IDV/facesdk-react-native#v1.3.0-beta.2"
+"@identixia/facesdk": "github:identixia-IDV/facesdk-react-native#v1.3.0-beta.3"
 ```
 
 ### Android
 
-Add GitHub Packages credentials (`gpr.user` / `gpr.key`) and the Identixia Maven URL (see Flutter README). Autolinking registers `IdentixiaFaceSdkPackage`.
+Set `gpr.user` / `gpr.key` for GitHub Packages (`facesdk-android`).
 
 ### iOS
 
-Add SPM package `https://github.com/identixia-IDV/facesdk-ios.git` @ `1.3.0` (product **IdentixiaFaceEngine**) to the host app, then `pod install`.
+Add SPM package `https://github.com/identixia-IDV/facesdk-ios.git` **1.3.0** (product **IdentixiaFaceEngine**) to the host app, then `pod install`.
 
-## TypeScript
+## Usage
 
 ```ts
 import { IdentixiaFaceSdk } from '@identixia/facesdk';
@@ -36,17 +33,6 @@ await IdentixiaFaceSdk.initialize('YOUR_LICENSE');
 const status = await IdentixiaFaceSdk.getStatus();
 ```
 
-## Push
-
-```bash
-git init
-git remote add origin https://github.com/identixia-IDV/facesdk-react-native.git
-git add .
-git commit -m "Face LX 1.3.0-beta.2 React Native bindings"
-git push -u origin main
-git tag v1.3.0-beta.2 && git push origin v1.3.0-beta.2
-```
-
 ## Demo
 
-[face-recognition-liveness-sdk-react-native](../New_APPs/face-recognition-liveness-sdk-react-native)
+[face-recognition-liveness-sdk-react-native](https://github.com/identixia-IDV/face-recognition-liveness-sdk-react-native)

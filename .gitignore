@@ -22,3 +22,7 @@ local.properties
 .idea/
 Pods/
 DerivedData/
+ios/Frameworks/
+ios/Vendor/
+**/node_modules/
+*.xcframework/
