@@ -18,6 +18,8 @@ let package = Package(
             name: "IdentixiaFaceSdkReactNative",
             dependencies: [
                 .product(name: "IdentixiaFaceEngine", package: "facesdk-ios"),
+                // Ready-made SwiftUI flows, presented by FaceFlowPresenter.
+                .product(name: "IdentixiaFaceUI", package: "facesdk-ios"),
             ],
             path: "ios",
             exclude: ["Scripts", "Vendor", "Frameworks"],

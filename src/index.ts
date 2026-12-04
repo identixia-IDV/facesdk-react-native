@@ -25,6 +25,80 @@ async function invoke<T = unknown>(
   return (await NativeIdentixiaFaceSdk.call(method, params ?? {})) as T;
 }
 
+
+/** How a ready-made native UI flow ended. */
+export type FaceFlowStatus = 'success' | 'cancelled' | 'failure';
+
+/**
+ * The result of a flow presented by the SDK's own native UI.
+ *
+ * `value` carries the same shapes the engine calls already return, so `checkLiveness`
+ * and `startLivenessFlow` can share one parser. Cancellation is an outcome, not a
+ * failure: a user who backs out has not hit an error.
+ */
+export type FaceFlowResult = {
+  status: FaceFlowStatus;
+  value: Record<string, unknown>;
+  error: string;
+  message: string;
+  /** Capture flow: JPEG bytes of the frame, base64 encoded. */
+  imageBase64?: string;
+  /** Capture flow: the face found in the frame. */
+  face?: Record<string, unknown>;
+  /** Passive liveness flow. */
+  live?: boolean;
+  /** Passive liveness flow: 0..1. */
+  score?: number;
+  /** Verification flow. */
+  matched?: boolean;
+  /** Verification flow: 0..1 similarity. */
+  similarity?: number;
+  /** Active liveness flow. */
+  passed?: boolean;
+};
+
+export type FaceFlowLens = 'front' | 'back';
+
+function parseFlowResult(raw: unknown): FaceFlowResult {
+  let envelope: Record<string, unknown> = {};
+  if (typeof raw === 'string' && raw.length > 0) {
+    try {
+      const decoded = JSON.parse(raw);
+      if (decoded && typeof decoded === 'object') envelope = decoded as Record<string, unknown>;
+    } catch {
+      /* fall through to the cancelled default */
+    }
+  } else if (raw && typeof raw === 'object') {
+    envelope = raw as Record<string, unknown>;
+  }
+
+  const statusRaw = String(envelope.status ?? '');
+  const status: FaceFlowStatus =
+    statusRaw === 'success' ? 'success' : statusRaw === 'failure' ? 'failure' : 'cancelled';
+  const value =
+    envelope.value && typeof envelope.value === 'object'
+      ? (envelope.value as Record<string, unknown>)
+      : {};
+
+  return {
+    status,
+    value,
+    error: String(envelope.error ?? ''),
+    message: String(envelope.message ?? ''),
+    imageBase64: typeof value.imageBase64 === 'string' ? value.imageBase64 : undefined,
+    face: value.face && typeof value.face === 'object' ? (value.face as Record<string, unknown>) : undefined,
+    live: typeof value.live === 'boolean' ? value.live : undefined,
+    score: typeof value.score === 'number' ? value.score : undefined,
+    matched: typeof value.matched === 'boolean' ? value.matched : undefined,
+    similarity: typeof value.similarityScore === 'number' ? value.similarityScore : undefined,
+    passed: typeof value.passed === 'boolean' ? value.passed : undefined,
+  };
+}
+
+async function flow(method: string, params: Record<string, unknown>): Promise<FaceFlowResult> {
+  return parseFlowResult(await invoke(method, params));
+}
+
 /** Identixia Face SDK 1.3.0 — React Native API (`IdentixiaFaceSdk` native module). */
 export const IdentixiaFaceSdk = {
   initialize: (licenseKey = '', threadCount = 0) =>
@@ -133,6 +207,70 @@ export const IdentixiaFaceSdk = {
     invoke<number>('trackerLoad', { trackerId, filePath }),
 
   trackerClose: (trackerId: string) => invoke('trackerClose', { trackerId }),
+
+  // Ready-made native UI flows ---------------------------------------------
+  //
+  // These present the SDK's own Compose / SwiftUI screens, so a React Native app
+  // shows exactly the UI the native samples show. The engine calls above stay
+  // available for apps that draw their own camera UI.
+
+  /** Capture one face with the SDK's capture screen (shutter gated on a single face). */
+  startCaptureFlow: (options?: { lens?: FaceFlowLens; guidance?: string }) =>
+    flow('startCaptureFlow', {
+      lens: options?.lens ?? 'front',
+      ...(options?.guidance ? { guidance: options.guidance } : {}),
+    }),
+
+  /** Capture a face and score passive liveness with the SDK's liveness screen. */
+  startLivenessFlow: (options?: { lens?: FaceFlowLens; livenessThreshold?: number }) =>
+    flow('startLivenessFlow', {
+      lens: options?.lens ?? 'front',
+      ...(options?.livenessThreshold != null
+        ? { livenessThreshold: options.livenessThreshold }
+        : {}),
+    }),
+
+  /** Run a challenge-response session with the SDK's active liveness screen. */
+  startActiveLivenessFlow: (options?: {
+    lens?: FaceFlowLens;
+    livenessThreshold?: number;
+    challengeCount?: number;
+    randomize?: boolean;
+    autoRestart?: boolean;
+  }) =>
+    flow('startActiveLivenessFlow', {
+      lens: options?.lens ?? 'front',
+      autoRestart: options?.autoRestart ?? false,
+      ...(options?.livenessThreshold != null
+        ? { livenessThreshold: options.livenessThreshold }
+        : {}),
+      ...(options?.challengeCount != null ? { challengeCount: options.challengeCount } : {}),
+      ...(options?.randomize != null ? { randomize: options.randomize } : {}),
+    }),
+
+  /**
+   * Capture a face and verify it against `referenceTemplate`.
+   *
+   * With `requireLiveness` on, a probe that fails liveness never reaches the
+   * comparison — a presentation attack that matches is still an attack.
+   */
+  startVerificationFlow: (options: {
+    referenceTemplate: string;
+    lens?: FaceFlowLens;
+    requireLiveness?: boolean;
+    matchThreshold?: number;
+    livenessThreshold?: number;
+  }) =>
+    flow('startVerificationFlow', {
+      referenceTemplate: options.referenceTemplate,
+      lens: options.lens ?? 'front',
+      requireLiveness: options.requireLiveness ?? true,
+      ...(options.matchThreshold != null ? { matchThreshold: options.matchThreshold } : {}),
+      ...(options.livenessThreshold != null
+        ? { livenessThreshold: options.livenessThreshold }
+        : {}),
+    }),
+
 };
 
 export default IdentixiaFaceSdk;

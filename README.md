@@ -1,19 +1,19 @@
 # @identixia/facesdk (React Native)
 
-React Native **bindings only** for **Identixia Face SDK 1.3.0-beta.4**.
+React Native **bindings only** for **Identixia Face SDK 1.3.0-beta.7**.
 
 | Layer | Package |
 | --- | --- |
 | Android | Maven `com.identixia:facesdk-bom:1.3.0` + `facesdk-engine` |
 | iOS | SPM `https://github.com/identixia-IDV/facesdk-ios.git` `@ 1.3.0` → `IdentixiaFaceEngine` |
-| This binder | `@identixia/facesdk` **1.3.0-beta.4** |
+| This binder | `@identixia/facesdk` **1.3.0-beta.7** |
 
 Do **not** vendor XCFrameworks or engine sources into this repo. Native upgrades ship via `facesdk-android` / `facesdk-ios`.
 
 ## Install
 
 ```json
-"@identixia/facesdk": "github:identixia-IDV/facesdk-react-native#v1.3.0-beta.4"
+"@identixia/facesdk": "github:identixia-IDV/facesdk-react-native#v1.3.0-beta.7"
 ```
 
 ### Android
