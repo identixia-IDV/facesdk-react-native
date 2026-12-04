@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "IdentixiaFaceSdkReactNative", targets: ["IdentixiaFaceSdkReactNative"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/identixia-IDV/facesdk-ios.git", exact: "1.3.0"),
+        .package(url: "https://github.com/identixia-IDV/facesdk-ios.git", from: "1.3.2"),
     ],
     targets: [
         .target(
