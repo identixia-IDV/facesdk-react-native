@@ -1,7 +1,7 @@
 {
   "name": "@identixia/facesdk",
-  "version": "1.3.0-beta.8",
-  "description": "Identixia Face SDK 1.3.0-beta.8 React Native bindings (IdentixiaFaceEngine / com.identixia.facesdk.engine).",
+  "version": "1.3.0-beta.9",
+  "description": "Identixia Face SDK 1.3.0-beta.9 React Native bindings (IdentixiaFaceEngine / com.identixia.facesdk.engine).",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",
   "types": "lib/typescript/src/index.d.ts",
